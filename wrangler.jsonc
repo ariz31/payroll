@@ -1,0 +1,23 @@
+{
+  "name": "payroll",
+  "main": "./cloudflare-worker.js",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "preview_urls": false,
+  "containers": [
+    {
+      "class_name": "PayrollContainer",
+      "scheduling_policy": "durable_object",
+      "images": { "base": { "dockerfile": "./Dockerfile" } }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "PAYROLL", "class_name": "PayrollContainer" }]
+  },
+  "exports": {
+    "PayrollContainer": { "type": "durable-object", "storage": "sqlite" }
+  },
+  "observability": { "enabled": true, "traces": { "enabled": true } },
+  "triggers": { "crons": ["15 3 * * *"] },
+  "vars": { "SITEGUARD_ORIGIN": "https://payroll.arizvalmendoza.workers.dev" }
+}

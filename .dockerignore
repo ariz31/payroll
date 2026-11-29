@@ -1,0 +1,15 @@
+*
+!package.json
+!package-lock.json
+!vite.config.ts
+!frontend/
+!frontend/**
+!requirements.txt
+!app.py
+!siteguard/
+!siteguard/**
+!db/
+!db/migrations/
+!db/migrations/**
+**/__pycache__
+**/*.pyc

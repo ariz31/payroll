@@ -42,7 +42,11 @@ The PostgreSQL tests create and remove isolated databases and roles. Use a dedic
 
 ## Deploy
 
-Use the [Vercel setup guide](docs/engineering/VERCEL_DEPLOYMENT.md) for hosted PostgreSQL, runtime secrets, migrations, and readiness checks. The app also runs behind a TLS reverse proxy with Uvicorn and PostgreSQL.
+The Cloudflare Worker forwards requests to the Linux container built from `Dockerfile`. The container serves the production Vite build and the existing FastAPI API. Cloudflare runs the daily maintenance endpoint at 03:15 UTC.
+
+Set `SITEGUARD_ORIGIN` to the production URL and provision `DATABASE_URL`, `SITEGUARD_SECRET`, and `CRON_SECRET` as Worker secrets. Transfer the existing OIDC settings and previous signing secrets where used. Apply database migrations through the established privileged migration process. See the [original Vercel setup guide](docs/engineering/VERCEL_DEPLOYMENT.md) for the PostgreSQL roles and migration procedure.
+
+After deploying on a Cloudflare plan that supports Containers, verify `/api/v1/health/live` and `/api/v1/health/ready` before directing users to the new URL.
 
 Gate evidence is opt-in per site. The daily time record uses the Form 48 layout as a draft and leaves unrecorded lunch punches and undertime for agency completion. Payroll consumers must apply employee holds when they import the attendance table. See the [deployment checklist](docs/engineering/DEPLOYMENT_OPERATIONS.md) and [decisions](docs/engineering/DECISIONS_AND_OPEN_QUESTIONS.md).
 
